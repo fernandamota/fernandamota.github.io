@@ -5,6 +5,7 @@ import { faPhone, faEnvelope, faFileAlt, faArrowRight } from '@fortawesome/free-
 import { faWhatsapp, faInstagram } from '@fortawesome/free-brands-svg-icons';
 import './Portfolio.css';
 import { Scene, Signature, Thread } from './Watercolor';
+import Beetle from './Beetle';
 import logo from '../assets/images/aquarela/logo.webp';
 import portrait from '../assets/images/aquarela/fernanda.webp';
 import pause from '../assets/images/aquarela/pausa.webp';
@@ -222,6 +223,7 @@ function Portfolio() {
             </header>
             <main>
                 <Thread />
+                <Beetle />
                 <section className="fm-cover">
                     <Scene />
                     <div className="fm-width">

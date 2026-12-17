@@ -51,6 +51,17 @@
 .fm :is(.fm-link, .fm-contact .fm-button) svg { font-size: 1.28rem; }
 .fm main { position: relative; isolation: isolate; }
 .fm main section { scroll-margin-top: var(--small); }
+.fm-beetle { position: absolute; inset: 0 auto auto 0; z-index: 2; width: clamp(25px, 2.6vw, 35px); aspect-ratio: 1; pointer-events: none; }
+.fm-beetle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.fm-beetle[data-facing-left] svg { transform: scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) {
+  .fm-beetle[data-flying] .fm-beetle-wing-deploy { animation: fm-wing-deploy 790ms ease-out both; }
+  .fm-beetle[data-flying] .fm-beetle-wing-stroke { animation: fm-wing-stroke 62ms ease-in-out alternate infinite; }
+  .fm-beetle[data-flying] .fm-beetle-hind-leg { animation: fm-hind-kick 790ms ease-out both; transform-origin: 32px 40px; }
+  @keyframes fm-wing-deploy { 0%,9%,100% { opacity: 0; } 22%,77% { opacity: 1; } 91% { opacity: .32; } }
+  @keyframes fm-wing-stroke { from { transform: rotate(-26deg) scaleY(.7); } to { transform: rotate(31deg) scaleY(1); } }
+  @keyframes fm-hind-kick { 0%,91%,100% { transform: none; } 10% { transform: rotate(25deg); } 27%,78% { transform: rotate(-28deg); } }
+}
 .fm-thread { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; fill: none; stroke: #b96c4f; stroke-width: 1.35; opacity: .62; pointer-events: none; }
 
 /* As quatro luzes e os recortes compartilham as coordenadas do original de 1600 × 750. */
