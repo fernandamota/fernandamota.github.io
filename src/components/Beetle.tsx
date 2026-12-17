@@ -16,16 +16,22 @@ export default function Beetle() {
         let flight: Animation | undefined;
         let delay = 0;
         let fromLogo = true;
-        const position = (title: HTMLHeadingElement) => {
+                const position = (title: HTMLHeadingElement) => {
             const heading = title.getBoundingClientRect();
             const range = document.createRange();
             range.selectNodeContents(title.querySelector('em') ?? title);
             const tail = Array.from(range.getClientRects()).pop() ?? heading;
             const width = sprite.offsetWidth;
-            const beside = tail.right + width + 6 <= document.documentElement.clientWidth - 5;
+            const along = tail.top + tail.height * .28;
+            const center = Math.max(heading.left, tail.left - width * .62);
+            // Rest on the last words of the italic, feet planted on the letter line.
+            const west = Math.min(center, document.documentElement.clientWidth - width - 5);
+            // Alternate perched sides between stops so the journey has real horizontal legs
+            // and the profile mirrors when flying right to left.
+            const east = Math.min(tail.right - width * .5, document.documentElement.clientWidth - width - 5);
             return {
-                x: beside ? tail.right + 5 : Math.min(heading.left + 6, innerWidth - width - 5),
-                y: beside ? Math.max(heading.top, tail.top + 3) : heading.top - sprite.offsetHeight + 8,
+                x: titles.indexOf(title) % 2 === 0 ? west : east,
+                y: along,
             };
         };
         const place = (x: number, y: number, angle: number, size = 1) => {
@@ -33,7 +39,7 @@ export default function Beetle() {
             return `translate(${x - rect.left}px, ${y - rect.top}px) rotate(${angle}deg) scale(${size})`;
         };
         const park = () => {
-            if (!current || flight || media.matches) return;
+            if (!current || flight || media.matches || pending) return;
             const { x, y } = position(current);
             sprite.style.transform = place(x, y, sprite.hasAttribute('data-facing-left') ? 8 : -8);
         };
@@ -61,7 +67,7 @@ export default function Beetle() {
             } : previous && previous.top > 60 && previous.top < innerHeight - 30 ? { x: previous.x, y: previous.y }
                 : { x: Math.max(6, x - 74), y: Math.max(74, y - 70) };
             const direction = x < from.x - 6 ? -1 : 1;
-            const along = (part: number) => from.x + (x - from.x) * part;
+                        const along = (part: number) => from.x + (x - from.x) * part;
             const crown = Math.max(48, Math.min(from.y, y) - 35);
             sprite.toggleAttribute('data-facing-left', direction < 0);
             sprite.dataset.flying = '';
@@ -72,7 +78,7 @@ export default function Beetle() {
                 { transform: place(along(.24), crown, -24 * direction), opacity: 1, offset: .25, easing: 'ease-in-out' },
                 { transform: place(along(.72), crown + (y - crown) * .24, -10 * direction), opacity: 1, offset: .63, easing: 'ease-out' },
                 { transform: place(x - 5 * direction, y - 8, 3 * direction), opacity: 1, offset: .86, easing: 'ease-out' },
-                { transform: place(x, y, -8 * direction), opacity: 1, offset: 1 },
+                { transform: place(x, y, -9), opacity: 1, offset: 1 },
             ], { duration: 790, fill: 'forwards' });
             flight.onfinish = () => {
                 const finished = flight;
@@ -130,6 +136,7 @@ export default function Beetle() {
     return (
         <span className="fm-beetle" ref={ref} hidden aria-hidden="true">
             <svg viewBox="0 0 64 64" focusable="false">
+                {/* Cached to keep flights off the main thread. */}
                 {/* True side view: the far wing is a faint overlap, never a symmetrical pair. */}
                 <g className="fm-beetle-wing-deploy" opacity="0" transform="translate(39 34)">
                     <g className="fm-beetle-wing-stroke" strokeLinecap="round" strokeLinejoin="round">
