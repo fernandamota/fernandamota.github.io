@@ -1,8 +1,10 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import ContractForm from './components/ContractForm';
-import ClientForm from './components/ClientForm';
 import Portfolio from './components/Portfolio';
+
+const ContractForm = lazy(() => import('./components/ContractForm'));
+const ClientForm = lazy(() => import('./components/ClientForm'));
+const loadingForm = <p className="container py-4" role="status">Carregando formulário…</p>;
 
 function App() {
   useEffect(() => {
@@ -18,8 +20,8 @@ function App() {
     <Router basename="/">
       <Routes>
         <Route path="/" element={<Portfolio />} />
-        <Route path="/gerar-contrato" element={<ContractForm />} />
-        <Route path="/client-contact" element={<ClientForm />} />
+        <Route path="/gerar-contrato" element={<Suspense fallback={loadingForm}><ContractForm /></Suspense>} />
+        <Route path="/client-contact" element={<Suspense fallback={loadingForm}><ClientForm /></Suspense>} />
       </Routes>
     </Router>
   );
