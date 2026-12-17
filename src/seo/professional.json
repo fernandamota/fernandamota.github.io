@@ -1,0 +1,43 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://fernandamota.github.io/#fernanda-mota",
+      "name": "Fernanda Mota",
+      "jobTitle": "Psicóloga",
+      "url": "https://fernandamota.github.io/",
+      "telephone": "+5581981297306",
+      "email": "psicofernanda85@gmail.com",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "CRP",
+        "name": "Conselho Regional de Psicologia",
+        "value": "02/21789"
+      },
+      "sameAs": [
+        "https://instagram.com/fernandamotapsi"
+      ],
+      "knowsAbout": [
+        "Gestalt-terapia",
+        "Neuropsicologia",
+        "Transtorno do Espectro Autista",
+        "TDAH"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://fernandamota.github.io/#psicoterapia",
+      "name": "Psicoterapia presencial em Recife e online",
+      "serviceType": "Atendimento psicológico",
+      "provider": {
+        "@id": "https://fernandamota.github.io/#fernanda-mota"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Recife"
+      },
+      "description": "Atendimento psicológico para crianças, adolescentes e adultos. Sessões presenciais em Recife e online, com abordagem em Gestalt-terapia."
+    }
+  ]
+}

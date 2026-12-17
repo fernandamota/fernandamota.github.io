@@ -1,0 +1,20 @@
+{
+  "/": {
+    "title": "Fernanda Mota - Psicóloga Online e em Recife | CRP 02/21789",
+    "description": "Psicóloga em Recife e online, CRP 02/21789. Atendimento a crianças, adolescentes e adultos com abordagem em Gestalt-terapia. Entre em contato.",
+    "robots": "index, follow",
+    "canonical": "https://fernandamota.github.io/"
+  },
+  "/client-contact": {
+    "title": "Cadastro após agendamento | Fernanda Mota",
+    "description": "Formulário de cadastro para atendimento com a psicóloga Fernanda Mota, CRP 02/21789.",
+    "robots": "noindex, follow",
+    "canonical": "https://fernandamota.github.io/client-contact/"
+  },
+  "/gerar-contrato": {
+    "title": "Gerador de contrato para psicólogos | Fernanda Mota",
+    "description": "Ferramenta para gerar contratos de atendimento psicológico.",
+    "robots": "noindex, follow",
+    "canonical": "https://fernandamota.github.io/gerar-contrato/"
+  }
+}

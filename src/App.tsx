@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Portfolio from './components/Portfolio';
+import RouteMetadata from './components/RouteMetadata';
 
 const ContractForm = lazy(() => import('./components/ContractForm'));
 const ClientForm = lazy(() => import('./components/ClientForm'));
@@ -18,6 +19,7 @@ function App() {
 
   return (
     <Router basename="/">
+      <RouteMetadata />
       <Routes>
         <Route path="/" element={<Portfolio />} />
         <Route path="/gerar-contrato" element={<Suspense fallback={loadingForm}><ContractForm /></Suspense>} />

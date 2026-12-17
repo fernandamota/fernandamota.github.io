@@ -123,9 +123,6 @@ function Portfolio() {
     const [menuOpen, setMenuOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
     useEffect(() => {
-        document.title = 'Fernanda Mota | Psicóloga em Recife e online';
-    }, []);
-    useEffect(() => {
         const root = rootRef.current;
         if (!root) return;
         const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -230,7 +227,7 @@ function Portfolio() {
                         <div className="fm-copy">
                             <p className="fm-label">Psicoterapia em Recife e online</p>
                             <h1 className="fm-h1">
-                                <span className="fm-line"><span>Um espaço para</span></span>
+                                <span className="fm-line"><span>Um espaço para</span></span>{' '}
                                 <span className="fm-line"><em>falar de você.</em></span>
                             </h1>
                             <p>Sou Fernanda Mota, psicóloga. Atendo crianças, adolescentes e adultos. Aqui, você pode começar pelo que quiser contar, no seu tempo.</p>
